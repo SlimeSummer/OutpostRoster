@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <PawnTableDef>
+    <defName>OPR_RosterTable</defName>
+    <label>Outpost Roster</label>
+    <workerClass>OPR.PawnTable_Roster</workerClass>
+    <columns>
+      <li>OPR_Name</li>
+      <li>OPR_Location</li>
+      <li>OPR_Status</li>
+      <li>OPR_Skill_Shooting</li>
+      <li>OPR_Skill_Melee</li>
+      <li>OPR_Skill_Construction</li>
+      <li>OPR_Skill_Mining</li>
+      <li>OPR_Skill_Cooking</li>
+      <li>OPR_Skill_Plants</li>
+      <li>OPR_Skill_Animals</li>
+      <li>OPR_Skill_Crafting</li>
+      <li>OPR_Skill_Artistic</li>
+      <li>OPR_Skill_Medical</li>
+      <li>OPR_Skill_Social</li>
+      <li>OPR_Skill_Intellectual</li>
+      <li>OPR_Traits</li>
+      <li>OPR_Gear</li>
+      <li>OPR_Health</li>
+    </columns>
+    <minWidth>1700</minWidth>
+  </PawnTableDef>
+
+</Defs>

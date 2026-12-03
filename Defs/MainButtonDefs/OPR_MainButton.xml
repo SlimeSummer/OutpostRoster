@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <MainButtonDef>
+    <defName>OPR_RosterButton</defName>
+    <label>Outpost Roster</label>
+    <description>Browse every colonist, prisoner and slave stored in your outposts, colonies and caravans.</description>
+    <tabWindowClass>OPR.MainTabWindow_Roster</tabWindowClass>
+    <order>62</order>
+    <defaultHotKey>O</defaultHotKey>
+  </MainButtonDef>
+
+</Defs>

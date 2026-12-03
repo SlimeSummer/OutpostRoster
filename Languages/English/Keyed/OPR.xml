@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <OPR.Window.Title>Outpost Roster</OPR.Window.Title>
+  <OPR.Count>Personnel</OPR.Count>
+  <OPR.VOE.Missing>Vanilla Outposts Expanded (VEF) not detected. Only colonists and caravans are shown.</OPR.VOE.Missing>
+
+  <OPR.Settings.Category>Outpost Roster</OPR.Settings.Category>
+  <OPR.Settings.MaxHeight>Max window height</OPR.Settings.MaxHeight>
+  <OPR.Settings.MaxHeight.Desc>Maximum height of the roster window as a fraction of available screen height (50%-100%). Takes effect when the window is reopened.</OPR.Settings.MaxHeight.Desc>
+  <OPR.Settings.AirdropSection>—— Airdrop ——</OPR.Settings.AirdropSection>
+  <OPR.Settings.DefensivePatch>Defensive outpost patch</OPR.Settings.DefensivePatch>
+  <OPR.Settings.DefensivePatch.Desc>If enabled, defensive outposts get half fuel cost (rounded down) and unlimited airdrop range. If disabled, defensive outposts follow the normal outpost rules.</OPR.Settings.DefensivePatch.Desc>
+  <OPR.Settings.FuelRate>Airdrop fuel cost (per pawn per tile)</OPR.Settings.FuelRate>
+  <OPR.Settings.FuelRate.Desc>Chemfuel consumed per pawn per tile for normal outposts; currently applies to all outposts.</OPR.Settings.FuelRate.Desc>
+  <OPR.Settings.FuelRate.DescPatched>Chemfuel consumed per pawn per tile for normal outposts; defensive outposts pay half ({0}).</OPR.Settings.FuelRate.DescPatched>
+  <OPR.Settings.MaxRange>Max airdrop range (tiles)</OPR.Settings.MaxRange>
+  <OPR.Settings.MaxRange.Desc>Maximum airdrop distance for normal outposts; currently applies to all outposts.</OPR.Settings.MaxRange.Desc>
+  <OPR.Settings.MaxRange.DescPatched>Maximum airdrop distance for normal outposts; defensive outposts have no limit.</OPR.Settings.MaxRange.DescPatched>
+  <OPR.Settings.GarrisonSection>—— Temporary dispatch ——</OPR.Settings.GarrisonSection>
+  <OPR.Settings.ForceExitHours>Force-return delay at map edge (game hours)</OPR.Settings.ForceExitHours>
+  <OPR.Settings.ForceExitHours.Desc>If a returning pawn lingers at the map edge longer than this without leaving (e.g. slaves ignore exit orders), they vanish and a return pod is launched. The absolute timeout regardless of position is 4x this value.</OPR.Settings.ForceExitHours.Desc>
+  <OPR.Settings.ResetDefaults>Reset to defaults</OPR.Settings.ResetDefaults>
+
+  <OPR.Menu.View>View</OPR.Menu.View>
+  <OPR.Menu.Skills>Skills</OPR.Menu.Skills>
+  <OPR.Menu.Info>Info</OPR.Menu.Info>
+  <OPR.Menu.Presets>Presets</OPR.Menu.Presets>
+  <OPR.Menu.Location>Location</OPR.Menu.Location>
+
+  <OPR.View.Overview>Overview</OPR.View.Overview>
+  <OPR.View.Skills>Skills</OPR.View.Skills>
+  <OPR.View.Health>Health</OPR.View.Health>
+  <OPR.View.Gear>Gear</OPR.View.Gear>
+  <OPR.View.Combat>Combat</OPR.View.Combat>
+  <OPR.View.Custom>Custom</OPR.View.Custom>
+
+  <OPR.Preset.Save>Save current columns as preset...</OPR.Preset.Save>
+  <OPR.Preset.NameTitle>Preset name:</OPR.Preset.NameTitle>
+  <OPR.Preset.None>(no saved presets)</OPR.Preset.None>
+  <OPR.Preset.Load>Load: {0}</OPR.Preset.Load>
+  <OPR.Preset.Delete>Delete: {0}</OPR.Preset.Delete>
+  <OPR.Preset.Saved>Preset "{0}" saved</OPR.Preset.Saved>
+  <OPR.OK>OK</OPR.OK>
+  <OPR.Cancel>Cancel</OPR.Cancel>
+
+  <OPR.Filter.Title>Filter:</OPR.Filter.Title>
+  <OPR.Filter.All>Show all</OPR.Filter.All>
+
+  <OPR.Status.Colonist>Colonist</OPR.Status.Colonist>
+  <OPR.Status.Slave>Slave</OPR.Status.Slave>
+  <OPR.Status.Prisoner>Prisoner</OPR.Status.Prisoner>
+  <OPR.Status.Other>Other</OPR.Status.Other>
+
+  <OPR.Type.Colony>Colony</OPR.Type.Colony>
+  <OPR.Type.Caravan>Caravan</OPR.Type.Caravan>
+  <OPR.Filter.AllOutposts>Outposts only</OPR.Filter.AllOutposts>
+
+  <OPR.Location.World>Travelling</OPR.Location.World>
+  <OPR.Location.ClickToJump>Click to locate on the world map</OPR.Location.ClickToJump>
+  <OPR.Roster.ClickForInfo>Click to view pawn info</OPR.Roster.ClickForInfo>
+
+  <OPR.Batch.Recall>Transfer</OPR.Batch.Recall>
+  <OPR.Batch.Airdrop>Airdrop</OPR.Batch.Airdrop>
+  <OPR.Batch.None>Select outpost pawns first</OPR.Batch.None>
+  <OPR.Recall.LastConfirm>Warning: removing the last member of the following outposts will abandon them!\n{0}\n\nContinue?</OPR.Recall.LastConfirm>
+  <OPR.Recall.Sent>{0} pawns have formed a caravan heading to the destination</OPR.Recall.Sent>
+  <OPR.Airdrop.Sent>Transport pods launched with {0} pawns</OPR.Airdrop.Sent>
+  <OPR.Airdrop.NeedResearch>Requires the "Transport Pods" research</OPR.Airdrop.NeedResearch>
+  <OPR.Airdrop.NotEnoughFuel>{0}: not enough chemfuel (need {1}, have {2})</OPR.Airdrop.NotEnoughFuel>
+  <OPR.Targeter.Recall>Click a destination on the world map for the caravan</OPR.Targeter.Recall>
+  <OPR.Targeter.Airdrop>Click a target outpost, or click a colony then pick a landing spot</OPR.Targeter.Airdrop>
+  <OPR.Targeter.Fuel>Fuel: {0}</OPR.Targeter.Fuel>
+
+  <OPR.Airdrop.OutOfRange>Out of airdrop range (max {0} tiles)</OPR.Airdrop.OutOfRange>
+  <OPR.Airdrop.PartialOutOfRange>{0} origin outpost(s) out of range and will be skipped</OPR.Airdrop.PartialOutOfRange>
+  <OPR.Airdrop.SkippedRange>{0}: out of airdrop range (max {1} tiles)</OPR.Airdrop.SkippedRange>
+
+  <OPR.Garrison.TempDispatch>Temporary</OPR.Garrison.TempDispatch>
+  <OPR.Garrison.TempDispatchTip>If checked, pawns sent by this airdrop are marked as temporary dispatch. You can later send them back to their home outpost (using its fuel) via the Temporary Personnel window, or let them stay permanently.</OPR.Garrison.TempDispatchTip>
+  <OPR.Garrison.Button>Temporary</OPR.Garrison.Button>
+  <OPR.Garrison.Title>Temporary Personnel</OPR.Garrison.Title>
+  <OPR.Garrison.None>No temporary personnel. Check "Temporary" in the toolbar when airdropping to mark pawns.</OPR.Garrison.None>
+  <OPR.Garrison.GroupHeader>From {0} (return fuel {1} / stock {2})</OPR.Garrison.GroupHeader>
+  <OPR.Garrison.SendBack>Send back</OPR.Garrison.SendBack>
+  <OPR.Garrison.Keep>Stay</OPR.Garrison.Keep>
+  <OPR.Garrison.SendAll>Send all back</OPR.Garrison.SendAll>
+  <OPR.Garrison.SendAllConfirm>Send all returnable temporary personnel back to their home outposts, consuming {0} fuel in total. Continue?</OPR.Garrison.SendAllConfirm>
+  <OPR.Garrison.Returned>Sent back 1 temporary personnel</OPR.Garrison.Returned>
+  <OPR.Garrison.ReturnedFuelShort>{0} ran short of fuel during departure (needed {1}); all available fuel was consumed for an emergency launch</OPR.Garrison.ReturnedFuelShort>
+  <OPR.Garrison.Kept>{0} is now a permanent resident</OPR.Garrison.Kept>
+  <OPR.Garrison.OriginGone>Home outpost no longer exists; the pawn has been made permanent</OPR.Garrison.OriginGone>
+  <OPR.Garrison.NotOnMap>Pawn is not on any open map and cannot be sent back</OPR.Garrison.NotOnMap>
+  <OPR.Garrison.OffMap>Off map</OPR.Garrison.OffMap>
+  <OPR.Garrison.OffMapNote>{0} pawn(s) not on a colony map were left behind</OPR.Garrison.OffMapNote>
+  <OPR.Garrison.WalkingToEdge>{0} temporary personnel are heading to the map edge; they will be airdropped back automatically once they leave</OPR.Garrison.WalkingToEdge>
+
+  <OPR.Health.Downed>Downed</OPR.Health.Downed>
+  <OPR.Health.Consciousness>Consciousness</OPR.Health.Consciousness>
+  <OPR.Health.Pain>Pain</OPR.Health.Pain>
+  <OPR.Health.Moving>Moving</OPR.Health.Moving>
+  <OPR.Health.Manipulation>Manipulation</OPR.Health.Manipulation>
+  <OPR.Health.Sight>Sight</OPR.Health.Sight>
+  <OPR.Health.Hediffs>Conditions</OPR.Health.Hediffs>
+  <OPR.Health.None>No notable conditions</OPR.Health.None>
+
+  <OPR.Gear.None>Unarmed</OPR.Gear.None>
+
+  <OPR.Mode.Pawns>Pawns</OPR.Mode.Pawns>
+  <OPR.Mode.Goods>Goods</OPR.Mode.Goods>
+
+  <OPR.Toolbar.More>More ▼</OPR.Toolbar.More>
+
+  <OPR.Goods.None>No outposts detected, or outposts store no goods.</OPR.Goods.None>
+  <OPR.Goods.Summary>{0} kinds / {1} items</OPR.Goods.Summary>
+  <OPR.Goods.Empty>(no stored goods)</OPR.Goods.Empty>
+  <OPR.Goods.Fetch>Fetch…</OPR.Goods.Fetch>
+  <OPR.Goods.FetchTip>Request delivery from this outpost via Delivery On Demand (requires that mod)</OPR.Goods.FetchTip>
+  <OPR.Goods.JumpTip>Click to locate this outpost on the world map</OPR.Goods.JumpTip>
+
+  <OPR.Armory.Button>Armory</OPR.Armory.Button>
+  <OPR.Armory.Primary>Primary</OPR.Armory.Primary>
+  <OPR.Armory.None>none</OPR.Armory.None>
+  <OPR.Armory.SidearmCount>Sidearms {0}</OPR.Armory.SidearmCount>
+  <OPR.Armory.Search>Search...</OPR.Armory.Search>
+  <OPR.Armory.Sort>Sort</OPR.Armory.Sort>
+  <OPR.Armory.Sort.Name>Name</OPR.Armory.Sort.Name>
+  <OPR.Armory.Sort.Value>Value</OPR.Armory.Sort.Value>
+  <OPR.Armory.Sort.Mass>Mass</OPR.Armory.Sort.Mass>
+  <OPR.Armory.Unload>Unload to storage</OPR.Armory.Unload>
+  <OPR.Armory.UnloadDone>Unloaded {0} item(s) to outpost storage.</OPR.Armory.UnloadDone>
+  <OPR.Armory.BeltTip>Only one utility item can be worn at a time (shield belt, smokepop pack, jump pack, etc.).</OPR.Armory.BeltTip>
+  <OPR.Armory.ButtonTip>Open this outpost's armory to change weapons, apparel and gear.</OPR.Armory.ButtonTip>
+  <OPR.Armory.Title>Armory</OPR.Armory.Title>
+  <OPR.Armory.AllOutposts>All outposts</OPR.Armory.AllOutposts>
+  <OPR.Armory.SwitchOutpost>Switch outpost</OPR.Armory.SwitchOutpost>
+  <OPR.Armory.Roster>Pawns</OPR.Armory.Roster>
+  <OPR.Armory.Tab.Weapon>Weapons</OPR.Armory.Tab.Weapon>
+  <OPR.Armory.Tab.Apparel>Apparel</OPR.Armory.Tab.Apparel>
+  <OPR.Armory.Tab.Carry>Carried</OPR.Armory.Tab.Carry>
+  <OPR.Armory.Tab.All>All</OPR.Armory.Tab.All>
+  <OPR.Armory.Empty>Outpost storage is empty.</OPR.Armory.Empty>
+  <OPR.Armory.NoOutpost>Only pawns stored in an outpost can use the armory.</OPR.Armory.NoOutpost>
+  <OPR.Armory.NoPawn>This outpost has no pawns to manage.</OPR.Armory.NoPawn>
+  <OPR.Armory.Wear>Worn</OPR.Armory.Wear>
+  <OPR.Armory.Carry>Carried</OPR.Armory.Carry>
+  <OPR.Armory.CarryEmpty>Inventory is empty.</OPR.Armory.CarryEmpty>
+  <OPR.Armory.Weight>Load {0} / {1}</OPR.Armory.Weight>
+  <OPR.Armory.Sidearm.Set>Set sidearm...</OPR.Armory.Sidearm.Set>
+  <OPR.Armory.Sidearm.Clear>Clear sidearms</OPR.Armory.Sidearm.Clear>
+  <OPR.Armory.Sidearm.Cleared>Sidearms cleared, {0} item(s) returned to storage.</OPR.Armory.Sidearm.Cleared>
+  <OPR.Armory.SidearmTag>sidearm</OPR.Armory.SidearmTag>
+  <OPR.Armory.Apply>Apply to {0}</OPR.Armory.Apply>
+  <OPR.Armory.Template>Templates</OPR.Armory.Template>
+  <OPR.Armory.Template.Save>Save current loadout as template...</OPR.Armory.Template.Save>
+  <OPR.Armory.Template.Apply>Apply template: {0}</OPR.Armory.Template.Apply>
+  <OPR.Armory.Template.Delete>Delete template: {0}</OPR.Armory.Template.Delete>
+  <OPR.Armory.Template.None>(no saved templates)</OPR.Armory.Template.None>
+  <OPR.Armory.Template.Saved>Saved loadout template "{0}".</OPR.Armory.Template.Saved>
+  <OPR.Armory.Layer.OnSkin>Skin</OPR.Armory.Layer.OnSkin>
+  <OPR.Armory.Layer.Middle>Middle</OPR.Armory.Layer.Middle>
+  <OPR.Armory.Layer.Shell>Shell</OPR.Armory.Layer.Shell>
+  <OPR.Armory.Layer.Belt>Utility</OPR.Armory.Layer.Belt>
+  <OPR.Armory.Layer.Other>Other</OPR.Armory.Layer.Other>
+  <OPR.Armory.Stat.Value>Value</OPR.Armory.Stat.Value>
+  <OPR.Armory.Stat.Sharp>Sharp</OPR.Armory.Stat.Sharp>
+  <OPR.Armory.Stat.Blunt>Blunt</OPR.Armory.Stat.Blunt>
+  <OPR.Armory.Stat.Range>Range</OPR.Armory.Stat.Range>
+  <OPR.Armory.Stat.Mass>Mass</OPR.Armory.Stat.Mass>
+  <OPR.Armory.Equip>Equip</OPR.Armory.Equip>
+  <OPR.Armory.Unequip>Unequip</OPR.Armory.Unequip>
+  <OPR.Armory.NoItem>Nothing available here.</OPR.Armory.NoItem>
+  <OPR.Armory.NoWeapon>No weapons in storage.</OPR.Armory.NoWeapon>
+  <OPR.Armory.Detail>Info</OPR.Armory.Detail>
+  <OPR.Armory.Stat.Damage>Damage</OPR.Armory.Stat.Damage>
+  <OPR.Armory.Stat.Dps>DPS</OPR.Armory.Stat.Dps>
+  <OPR.Armory.Stat.Warmup>Warmup</OPR.Armory.Stat.Warmup>
+  <OPR.Armory.Stat.Cooldown>Cooldown</OPR.Armory.Stat.Cooldown>
+  <OPR.Armory.Stat.Accuracy>Accuracy</OPR.Armory.Stat.Accuracy>
+  <OPR.Armory.Stat.AccTouch>touch</OPR.Armory.Stat.AccTouch>
+  <OPR.Armory.Stat.AccShort>short</OPR.Armory.Stat.AccShort>
+  <OPR.Armory.Stat.AccMedium>medium</OPR.Armory.Stat.AccMedium>
+  <OPR.Armory.Stat.AccLong>long</OPR.Armory.Stat.AccLong>
+  <OPR.Armory.RightClick>Right-click the weapon for its full info card.</OPR.Armory.RightClick>
+  <OPR.Armory.Hint>Click an item to select, then click a slot. Double-click to equip directly.</OPR.Armory.Hint>
+  <OPR.Armory.Done>Equipped {0}, failed {1}.</OPR.Armory.Done>
+  <OPR.Armory.Err.NoApparel>Cannot do that: this pawn has no equipment system.</OPR.Armory.Err.NoApparel>
+  <OPR.Armory.Err.NotApparel>That item is not wearable apparel.</OPR.Armory.Err.NotApparel>
+  <OPR.Armory.Err.NoParts>{0} has no body parts to wear that.</OPR.Armory.Err.NoParts>
+  <OPR.Armory.Err.NoWeapon>That item is not a weapon.</OPR.Armory.Err.NoWeapon>
+  <OPR.Armory.Err.TakeFailed>Could not take that item from outpost storage.</OPR.Armory.Err.TakeFailed>
+  <OPR.Armory.Err.PutFailed>Could not return the item to storage; action cancelled.</OPR.Armory.Err.PutFailed>
+  <OPR.Armory.Err.EquipFailed>Equip failed; the item was returned to storage.</OPR.Armory.Err.EquipFailed>
+  <OPR.Armory.Err.Overweight>Not enough carry capacity (needs {0}, free {1}).</OPR.Armory.Err.Overweight>
+  <OPR.Armory.Err.Biocoded>That gear is biocoded to someone else.</OPR.Armory.Err.Biocoded>
+  <OPR.Armory.Err.SidearmExists>This pawn already remembers that sidearm type.</OPR.Armory.Err.SidearmExists>
+  <OPR.Armory.Err.SidearmMod>Simple Sidearms is not installed; cannot set a sidearm.</OPR.Armory.Err.SidearmMod>
+  <OPR.Armory.Err.SidearmWrite>The weapon was placed in the inventory, but the sidearm memory could not be written (incompatible mod version).</OPR.Armory.Err.SidearmWrite>
+
+</LanguageData>

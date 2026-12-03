@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <OPR.Window.Title>据点人员名册</OPR.Window.Title>
+  <OPR.Count>在册人数</OPR.Count>
+  <OPR.VOE.Missing>未检测到原版据点扩展（VEF），当前仅显示殖民地与商队中的人员。</OPR.VOE.Missing>
+
+  <OPR.Settings.Category>据点人员名册</OPR.Settings.Category>
+  <OPR.Settings.MaxHeight>窗口最大高度</OPR.Settings.MaxHeight>
+  <OPR.Settings.MaxHeight.Desc>名册窗口最大高度占屏幕可用高度的比例（50%–100%）。修改后重新打开名册窗口生效。</OPR.Settings.MaxHeight.Desc>
+  <OPR.Settings.AirdropSection>—— 空投 ——</OPR.Settings.AirdropSection>
+  <OPR.Settings.DefensivePatch>防御据点补丁</OPR.Settings.DefensivePatch>
+  <OPR.Settings.DefensivePatch.Desc>勾选后：防御据点空投燃料半价（向下取整）且不限空投距离；不勾选则防御据点也按普通据点规则处理。</OPR.Settings.DefensivePatch.Desc>
+  <OPR.Settings.FuelRate>空投燃料消耗（每人每格）</OPR.Settings.FuelRate>
+  <OPR.Settings.FuelRate.Desc>普通据点每人每格消耗的燃料数，当前对所有据点生效。</OPR.Settings.FuelRate.Desc>
+  <OPR.Settings.FuelRate.DescPatched>普通据点每人每格消耗的燃料数；防御据点折半为 {0}。</OPR.Settings.FuelRate.DescPatched>
+  <OPR.Settings.MaxRange>最大空投范围（格）</OPR.Settings.MaxRange>
+  <OPR.Settings.MaxRange.Desc>普通据点的最大空投距离，当前对所有据点生效。</OPR.Settings.MaxRange.Desc>
+  <OPR.Settings.MaxRange.DescPatched>普通据点的最大空投距离；防御据点不限距离。</OPR.Settings.MaxRange.DescPatched>
+  <OPR.Settings.GarrisonSection>—— 临时派遣 ——</OPR.Settings.GarrisonSection>
+  <OPR.Settings.ForceExitHours>边缘滞留强制送回（游戏小时）</OPR.Settings.ForceExitHours>
+  <OPR.Settings.ForceExitHours.Desc>送回人员走到地图边缘后，滞留超过该时长仍未离图（例如奴隶不受离图指令控制）将直接消失并发射回收舱；无论人在哪的总超时为该时长的 4 倍。</OPR.Settings.ForceExitHours.Desc>
+  <OPR.Settings.ResetDefaults>恢复默认设置</OPR.Settings.ResetDefaults>
+
+  <OPR.Menu.View>视图</OPR.Menu.View>
+  <OPR.Menu.Skills>技能</OPR.Menu.Skills>
+  <OPR.Menu.Info>信息</OPR.Menu.Info>
+  <OPR.Menu.Presets>预设</OPR.Menu.Presets>
+  <OPR.Menu.Location>所在地</OPR.Menu.Location>
+
+  <OPR.View.Overview>总览</OPR.View.Overview>
+  <OPR.View.Skills>技能</OPR.View.Skills>
+  <OPR.View.Health>健康</OPR.View.Health>
+  <OPR.View.Gear>装备</OPR.View.Gear>
+  <OPR.View.Combat>战斗</OPR.View.Combat>
+  <OPR.View.Custom>自定义</OPR.View.Custom>
+
+  <OPR.Preset.Save>保存当前列为预设…</OPR.Preset.Save>
+  <OPR.Preset.NameTitle>输入预设名称：</OPR.Preset.NameTitle>
+  <OPR.Preset.None>（暂无已保存预设）</OPR.Preset.None>
+  <OPR.Preset.Load>载入：{0}</OPR.Preset.Load>
+  <OPR.Preset.Delete>删除：{0}</OPR.Preset.Delete>
+  <OPR.Preset.Saved>已保存预设「{0}」</OPR.Preset.Saved>
+  <OPR.OK>确定</OPR.OK>
+  <OPR.Cancel>取消</OPR.Cancel>
+
+  <OPR.Filter.Title>筛选:</OPR.Filter.Title>
+  <OPR.Filter.All>显示全部</OPR.Filter.All>
+
+  <OPR.Status.Colonist>殖民者</OPR.Status.Colonist>
+  <OPR.Status.Slave>奴隶</OPR.Status.Slave>
+  <OPR.Status.Prisoner>囚犯</OPR.Status.Prisoner>
+  <OPR.Status.Other>其他</OPR.Status.Other>
+
+  <OPR.Type.Colony>殖民地</OPR.Type.Colony>
+  <OPR.Type.Caravan>商队</OPR.Type.Caravan>
+  <OPR.Filter.AllOutposts>显示所有据点</OPR.Filter.AllOutposts>
+
+  <OPR.Location.World>世界旅行中</OPR.Location.World>
+  <OPR.Location.ClickToJump>点击在世界地图上定位</OPR.Location.ClickToJump>
+  <OPR.Roster.ClickForInfo>点击查看人物信息</OPR.Roster.ClickForInfo>
+
+  <OPR.Batch.Recall>转移人员</OPR.Batch.Recall>
+  <OPR.Batch.Airdrop>空投舱</OPR.Batch.Airdrop>
+  <OPR.Batch.None>请先勾选据点中的人员</OPR.Batch.None>
+  <OPR.Recall.LastConfirm>注意：撤出以下据点的最后一名成员将导致据点废弃！\n{0}\n\n确定继续？</OPR.Recall.LastConfirm>
+  <OPR.Recall.Sent>已派出 {0} 名人员组成商队，正在前往目的地</OPR.Recall.Sent>
+  <OPR.Airdrop.Sent>已发射 {0} 名人员的空投舱</OPR.Airdrop.Sent>
+  <OPR.Airdrop.NeedResearch>需要完成"运输舱"研究才能空投</OPR.Airdrop.NeedResearch>
+  <OPR.Airdrop.NotEnoughFuel>{0}燃料不足：需要 {1}，现有 {2}</OPR.Airdrop.NotEnoughFuel>
+  <OPR.Targeter.Recall>请在世界地图上点击商队的目的地</OPR.Targeter.Recall>
+  <OPR.Targeter.Airdrop>请点击目标据点，或点击殖民地后选择落点</OPR.Targeter.Airdrop>
+  <OPR.Targeter.Fuel>燃料：{0}</OPR.Targeter.Fuel>
+
+  <OPR.Airdrop.OutOfRange>超出空投范围（最大 {0} 格）</OPR.Airdrop.OutOfRange>
+  <OPR.Airdrop.PartialOutOfRange>{0} 个出发据点超出范围，将被跳过</OPR.Airdrop.PartialOutOfRange>
+  <OPR.Airdrop.SkippedRange>{0}：超出空投范围（最大 {1} 格）</OPR.Airdrop.SkippedRange>
+
+  <OPR.Garrison.TempDispatch>临时派遣</OPR.Garrison.TempDispatch>
+  <OPR.Garrison.TempDispatchTip>勾选后，本次空投的人员会被标记为临时派遣；之后可随时通过"临时人员"窗口将其空投回原据点（消耗原据点燃料），或留下成为正式居民。</OPR.Garrison.TempDispatchTip>
+  <OPR.Garrison.Button>临时人员</OPR.Garrison.Button>
+  <OPR.Garrison.Title>临时人员管理</OPR.Garrison.Title>
+  <OPR.Garrison.None>当前没有临时派遣人员。空投时在工具栏勾选"临时派遣"即可标记。</OPR.Garrison.None>
+  <OPR.Garrison.GroupHeader>来自 {0}（送回需燃料 {1} / 库存 {2}）</OPR.Garrison.GroupHeader>
+  <OPR.Garrison.SendBack>送回</OPR.Garrison.SendBack>
+  <OPR.Garrison.Keep>留下</OPR.Garrison.Keep>
+  <OPR.Garrison.SendAll>全部送回</OPR.Garrison.SendAll>
+  <OPR.Garrison.SendAllConfirm>将全部可送回的临时派遣人员空投回各自原据点，共消耗燃料 {0}。确定继续？</OPR.Garrison.SendAllConfirm>
+  <OPR.Garrison.Returned>已送回 1 名临时派遣人员</OPR.Garrison.Returned>
+  <OPR.Garrison.ReturnedFuelShort>{0} 燃料在出发期间不足（需 {1}），已扣光库存紧急发射回收舱</OPR.Garrison.ReturnedFuelShort>
+  <OPR.Garrison.Kept>{0} 已留下，成为正式居民</OPR.Garrison.Kept>
+  <OPR.Garrison.OriginGone>所属据点已不存在，该人员已自动留下</OPR.Garrison.OriginGone>
+  <OPR.Garrison.NotOnMap>该人员当前不在任何已打开的地图上，无法送回</OPR.Garrison.NotOnMap>
+  <OPR.Garrison.OffMap>不在地图上</OPR.Garrison.OffMap>
+  <OPR.Garrison.OffMapNote>{0} 人不在殖民地图上，未送回</OPR.Garrison.OffMapNote>
+  <OPR.Garrison.WalkingToEdge>{0} 名临时派遣人员正前往地图边缘，离开后将自动空投返回原据点</OPR.Garrison.WalkingToEdge>
+
+  <OPR.Health.Downed>倒地</OPR.Health.Downed>
+  <OPR.Health.Consciousness>意识</OPR.Health.Consciousness>
+  <OPR.Health.Pain>疼痛</OPR.Health.Pain>
+  <OPR.Health.Moving>移动</OPR.Health.Moving>
+  <OPR.Health.Manipulation>操作</OPR.Health.Manipulation>
+  <OPR.Health.Sight>视觉</OPR.Health.Sight>
+  <OPR.Health.Hediffs>伤病</OPR.Health.Hediffs>
+  <OPR.Health.None>无明显伤病</OPR.Health.None>
+
+  <OPR.Gear.None>无装备</OPR.Gear.None>
+
+  <OPR.Mode.Pawns>人员</OPR.Mode.Pawns>
+  <OPR.Mode.Goods>物资</OPR.Mode.Goods>
+
+  <OPR.Toolbar.More>更多 ▼</OPR.Toolbar.More>
+
+  <OPR.Goods.None>未检测到据点，或据点中没有储存任何物资。</OPR.Goods.None>
+  <OPR.Goods.Summary>{0} 种 / 共 {1} 件</OPR.Goods.Summary>
+  <OPR.Goods.Empty>（无储存物资）</OPR.Goods.Empty>
+  <OPR.Goods.Fetch>取货…</OPR.Goods.Fetch>
+  <OPR.Goods.FetchTip>通过 Delivery On Demand 从该据点发货（需安装该模组）</OPR.Goods.FetchTip>
+  <OPR.Goods.JumpTip>点击在世界地图上定位该据点</OPR.Goods.JumpTip>
+
+  <OPR.Armory.Button>军械库</OPR.Armory.Button>
+  <OPR.Armory.Primary>主武器</OPR.Armory.Primary>
+  <OPR.Armory.None>无</OPR.Armory.None>
+  <OPR.Armory.SidearmCount>副武器 {0}</OPR.Armory.SidearmCount>
+  <OPR.Armory.Search>搜索…</OPR.Armory.Search>
+  <OPR.Armory.Sort>排序</OPR.Armory.Sort>
+  <OPR.Armory.Sort.Name>名称</OPR.Armory.Sort.Name>
+  <OPR.Armory.Sort.Value>价值</OPR.Armory.Sort.Value>
+  <OPR.Armory.Sort.Mass>重量</OPR.Armory.Sort.Mass>
+  <OPR.Armory.Unload>卸到库存</OPR.Armory.Unload>
+  <OPR.Armory.UnloadDone>已卸下 {0} 件到据点库存</OPR.Armory.UnloadDone>
+  <OPR.Armory.BeltTip>配件层同一时间只能穿一件：护盾腰带、烟雾背包、跳跃背包等互斥。</OPR.Armory.BeltTip>
+  <OPR.Armory.ButtonTip>打开该据点的军械库：给据点人员换武器、护甲与配件</OPR.Armory.ButtonTip>
+  <OPR.Armory.Title>军械库</OPR.Armory.Title>
+  <OPR.Armory.AllOutposts>全部据点</OPR.Armory.AllOutposts>
+  <OPR.Armory.SwitchOutpost>切换据点</OPR.Armory.SwitchOutpost>
+  <OPR.Armory.Roster>人员</OPR.Armory.Roster>
+  <OPR.Armory.Tab.Weapon>武器</OPR.Armory.Tab.Weapon>
+  <OPR.Armory.Tab.Apparel>穿着</OPR.Armory.Tab.Apparel>
+  <OPR.Armory.Tab.Carry>携带</OPR.Armory.Tab.Carry>
+  <OPR.Armory.Tab.All>全部</OPR.Armory.Tab.All>
+  <OPR.Armory.Empty>据点库存为空</OPR.Armory.Empty>
+  <OPR.Armory.NoOutpost>只有据点中的人员才能打开军械库</OPR.Armory.NoOutpost>
+  <OPR.Armory.NoPawn>该据点没有可管理的人员</OPR.Armory.NoPawn>
+  <OPR.Armory.Wear>穿戴</OPR.Armory.Wear>
+  <OPR.Armory.Carry>携带</OPR.Armory.Carry>
+  <OPR.Armory.CarryEmpty>背包是空的</OPR.Armory.CarryEmpty>
+  <OPR.Armory.Weight>负重 {0} / {1}</OPR.Armory.Weight>
+  <OPR.Armory.Sidearm.Set>指定副武器…</OPR.Armory.Sidearm.Set>
+  <OPR.Armory.Sidearm.Clear>清除副武器</OPR.Armory.Sidearm.Clear>
+  <OPR.Armory.Sidearm.Cleared>已清除副武器，退回 {0} 件到据点库存</OPR.Armory.Sidearm.Cleared>
+  <OPR.Armory.SidearmTag>副武器</OPR.Armory.SidearmTag>
+  <OPR.Armory.Apply>应用到 {0} 人</OPR.Armory.Apply>
+  <OPR.Armory.Template>模板</OPR.Armory.Template>
+  <OPR.Armory.Template.Save>保存当前配装为模板…</OPR.Armory.Template.Save>
+  <OPR.Armory.Template.Apply>应用模板：{0}</OPR.Armory.Template.Apply>
+  <OPR.Armory.Template.Delete>删除模板：{0}</OPR.Armory.Template.Delete>
+  <OPR.Armory.Template.None>（暂无模板）</OPR.Armory.Template.None>
+  <OPR.Armory.Template.Saved>已保存配装模板「{0}」</OPR.Armory.Template.Saved>
+  <OPR.Armory.Layer.OnSkin>贴身</OPR.Armory.Layer.OnSkin>
+  <OPR.Armory.Layer.Middle>中层</OPR.Armory.Layer.Middle>
+  <OPR.Armory.Layer.Shell>外层</OPR.Armory.Layer.Shell>
+  <OPR.Armory.Layer.Belt>配件</OPR.Armory.Layer.Belt>
+  <OPR.Armory.Layer.Other>其他</OPR.Armory.Layer.Other>
+  <OPR.Armory.Stat.Value>价值</OPR.Armory.Stat.Value>
+  <OPR.Armory.Stat.Sharp>锐防</OPR.Armory.Stat.Sharp>
+  <OPR.Armory.Stat.Blunt>钝防</OPR.Armory.Stat.Blunt>
+  <OPR.Armory.Stat.Range>射程</OPR.Armory.Stat.Range>
+  <OPR.Armory.Stat.Mass>重量</OPR.Armory.Stat.Mass>
+  <OPR.Armory.Equip>装备</OPR.Armory.Equip>
+  <OPR.Armory.Unequip>卸下</OPR.Armory.Unequip>
+  <OPR.Armory.NoItem>这里没有可用的物品</OPR.Armory.NoItem>
+  <OPR.Armory.NoWeapon>库存里没有武器</OPR.Armory.NoWeapon>
+  <OPR.Armory.Detail>详情</OPR.Armory.Detail>
+  <OPR.Armory.Stat.Damage>伤害</OPR.Armory.Stat.Damage>
+  <OPR.Armory.Stat.Dps>每秒伤害</OPR.Armory.Stat.Dps>
+  <OPR.Armory.Stat.Warmup>预热</OPR.Armory.Stat.Warmup>
+  <OPR.Armory.Stat.Cooldown>冷却</OPR.Armory.Stat.Cooldown>
+  <OPR.Armory.Stat.Accuracy>命中率</OPR.Armory.Stat.Accuracy>
+  <OPR.Armory.Stat.AccTouch>贴身</OPR.Armory.Stat.AccTouch>
+  <OPR.Armory.Stat.AccShort>短</OPR.Armory.Stat.AccShort>
+  <OPR.Armory.Stat.AccMedium>中</OPR.Armory.Stat.AccMedium>
+  <OPR.Armory.Stat.AccLong>长</OPR.Armory.Stat.AccLong>
+  <OPR.Armory.RightClick>右键点击武器可查看完整属性</OPR.Armory.RightClick>
+  <OPR.Armory.Hint>点击左侧物品选中，再点穿戴格装备；双击物品直接装备</OPR.Armory.Hint>
+  <OPR.Armory.Done>已装备 {0} 件，{1} 件失败</OPR.Armory.Done>
+  <OPR.Armory.Err.NoApparel>无法操作：该人员没有装备系统</OPR.Armory.Err.NoApparel>
+  <OPR.Armory.Err.NotApparel>该物品不是可穿戴装备</OPR.Armory.Err.NotApparel>
+  <OPR.Armory.Err.NoParts>{0} 的身体部位无法穿戴该装备</OPR.Armory.Err.NoParts>
+  <OPR.Armory.Err.NoWeapon>该物品不是武器</OPR.Armory.Err.NoWeapon>
+  <OPR.Armory.Err.TakeFailed>无法从据点库存取出该物品</OPR.Armory.Err.TakeFailed>
+  <OPR.Armory.Err.PutFailed>无法放回据点库存，操作已取消</OPR.Armory.Err.PutFailed>
+  <OPR.Armory.Err.EquipFailed>装备失败，物品已退回库存</OPR.Armory.Err.EquipFailed>
+  <OPR.Armory.Err.Overweight>背包负重不足（需要 {0}，剩余 {1}）</OPR.Armory.Err.Overweight>
+  <OPR.Armory.Err.Biocoded>该装备已绑定其他人员</OPR.Armory.Err.Biocoded>
+  <OPR.Armory.Err.SidearmExists>该人员已经有这种副武器的偏好，无需重复指定</OPR.Armory.Err.SidearmExists>
+  <OPR.Armory.Err.SidearmMod>未检测到 Simple Sidearms，无法指定副武器</OPR.Armory.Err.SidearmMod>
+  <OPR.Armory.Err.SidearmWrite>武器已放入背包，但未能写入副武器偏好（模组版本不兼容）</OPR.Armory.Err.SidearmWrite>
+
+</LanguageData>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Outpost Roster</name>
+  <author>Mr.Slime</author>
+  <packageId>mrslime.outpost.roster</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>一键打开据点人员名册：以表格形式罗列所有 VOE 据点、殖民地与商队中的己方人物，查看技能、特性、装备与健康状况，并支持批量撤回商队、空投直派等调派操作。
+
+内置据点军械库：无需把人员送回殖民地，直接在据点的库存里给封存人员更换武器、按「层 × 部位」更换护甲、配发配件与携带品，并支持配装模板一键套用；安装 Simple Sidearms 后还可直接指定副武器。
+
+需要 Vanilla Outposts Expanded（原版据点扩展）及其前置 Vanilla Expanded Framework。</description>
+  <modDependencies>
+    <li>
+      <packageId>vanillaexpanded.outposts</packageId>
+      <displayName>Vanilla Outposts Expanded</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2688941031</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+    <li>vanillaexpanded.outposts</li>
+  </loadAfter>
+</ModMetaData>

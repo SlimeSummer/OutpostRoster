@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 复选框列：批量操作多选 -->
+  <PawnColumnDef>
+    <defName>OPR_Select</defName>
+    <label>Select</label>
+    <workerClass>OPR.PawnColumnWorker_Select</workerClass>
+    <width>34</width>
+    <sortable>false</sortable>
+  </PawnColumnDef>
+
+  <!-- 名字：复用原版Label worker，但固定宽度（原版LabelShortWithIcon未设宽度会被拉伸占满剩余空间） -->
+  <PawnColumnDef>
+    <defName>OPR_Name</defName>
+    <label>Name</label>
+    <workerClass>OPR.PawnColumnWorker_NameOPR</workerClass>
+    <showIcon>true</showIcon>
+    <useLabelShort>true</useLabelShort>
+    <width>140</width>
+    <sortable>true</sortable>
+  </PawnColumnDef>
+
+  <!-- 当前所在地：殖民地 / 据点名 / 商队名，点击可跳转 -->
+  <PawnColumnDef>
+    <defName>OPR_Location</defName>
+    <label>Location</label>
+    <workerClass>OPR.PawnColumnWorker_Location</workerClass>
+    <width>130</width>
+    <sortable>true</sortable>
+  </PawnColumnDef>
+
+  <!-- 地区类型：据点类型 / 殖民地 / 商队 -->
+  <PawnColumnDef>
+    <defName>OPR_OutpostType</defName>
+    <label>Type</label>
+    <workerClass>OPR.PawnColumnWorker_OutpostType</workerClass>
+    <width>90</width>
+    <sortable>true</sortable>
+  </PawnColumnDef>
+
+  <!-- 身份：殖民者 / 奴隶 / 囚犯 -->
+  <PawnColumnDef>
+    <defName>OPR_Status</defName>
+    <label>Status</label>
+    <workerClass>OPR.PawnColumnWorker_Status</workerClass>
+    <width>70</width>
+    <sortable>true</sortable>
+  </PawnColumnDef>
+
+  <!-- 技能列：通过 modExtension 指定 SkillDef，worker 通用 -->
+  <PawnColumnDef>
+    <defName>OPR_Skill_Shooting</defName>
+    <label>Shooting</label>
+    <workerClass>OPR.PawnColumnWorker_SkillOPR</workerClass>
+    <width>52</width>
+    <sortable>true</sortable>
+    <modExtensions>
+      <li Class="OPR.SkillColumnExtension">
+        <skill>Shooting</skill>
+      </li>
+    </modExtensions>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>OPR_Skill_Melee</defName>
+    <label>Melee</label>
+    <workerClass>OPR.PawnColumnWorker_SkillOPR</workerClass>
+    <width>52</width>
+    <sortable>true</sortable>
+    <modExtensions>
+      <li Class="OPR.SkillColumnExtension">
+        <skill>Melee</skill>
+      </li>
+    </modExtensions>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>OPR_Skill_Construction</defName>
+    <label>Construction</label>
+    <workerClass>OPR.PawnColumnWorker_SkillOPR</workerClass>
+    <width>52</width>
+    <sortable>true</sortable>
+    <modExtensions>
+      <li Class="OPR.SkillColumnExtension">
+        <skill>Construction</skill>
+      </li>
+    </modExtensions>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>OPR_Skill_Mining</defName>
+    <label>Mining</label>
+    <workerClass>OPR.PawnColumnWorker_SkillOPR</workerClass>
+    <width>52</width>
+    <sortable>true</sortable>
+    <modExtensions>
+      <li Class="OPR.SkillColumnExtension">
+        <skill>Mining</skill>
+      </li>
+    </modExtensions>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>OPR_Skill_Cooking</defName>
+    <label>Cooking</label>
+    <workerClass>OPR.PawnColumnWorker_SkillOPR</workerClass>
+    <width>52</width>
+    <sortable>true</sortable>
+    <modExtensions>
+      <li Class="OPR.SkillColumnExtension">
+        <skill>Cooking</skill>
+      </li>
+    </modExtensions>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>OPR_Skill_Plants</defName>
+    <label>Plants</label>
+    <workerClass>OPR.PawnColumnWorker_SkillOPR</workerClass>
+    <width>52</width>
+    <sortable>true</sortable>
+    <modExtensions>
+      <li Class="OPR.SkillColumnExtension">
+        <skill>Plants</skill>
+      </li>
+    </modExtensions>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>OPR_Skill_Animals</defName>
+    <label>Animals</label>
+    <workerClass>OPR.PawnColumnWorker_SkillOPR</workerClass>
+    <width>52</width>
+    <sortable>true</sortable>
+    <modExtensions>
+      <li Class="OPR.SkillColumnExtension">
+        <skill>Animals</skill>
+      </li>
+    </modExtensions>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>OPR_Skill_Crafting</defName>
+    <label>Crafting</label>
+    <workerClass>OPR.PawnColumnWorker_SkillOPR</workerClass>
+    <width>52</width>
+    <sortable>true</sortable>
+    <modExtensions>
+      <li Class="OPR.SkillColumnExtension">
+        <skill>Crafting</skill>
+      </li>
+    </modExtensions>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>OPR_Skill_Artistic</defName>
+    <label>Artistic</label>
+    <workerClass>OPR.PawnColumnWorker_SkillOPR</workerClass>
+    <width>52</width>
+    <sortable>true</sortable>
+    <modExtensions>
+      <li Class="OPR.SkillColumnExtension">
+        <skill>Artistic</skill>
+      </li>
+    </modExtensions>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>OPR_Skill_Medical</defName>
+    <label>Medical</label>
+    <workerClass>OPR.PawnColumnWorker_SkillOPR</workerClass>
+    <width>52</width>
+    <sortable>true</sortable>
+    <modExtensions>
+      <li Class="OPR.SkillColumnExtension">
+        <skill>Medicine</skill>
+      </li>
+    </modExtensions>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>OPR_Skill_Social</defName>
+    <label>Social</label>
+    <workerClass>OPR.PawnColumnWorker_SkillOPR</workerClass>
+    <width>52</width>
+    <sortable>true</sortable>
+    <modExtensions>
+      <li Class="OPR.SkillColumnExtension">
+        <skill>Social</skill>
+      </li>
+    </modExtensions>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>OPR_Skill_Intellectual</defName>
+    <label>Intellectual</label>
+    <workerClass>OPR.PawnColumnWorker_SkillOPR</workerClass>
+    <width>52</width>
+    <sortable>true</sortable>
+    <modExtensions>
+      <li Class="OPR.SkillColumnExtension">
+        <skill>Intellectual</skill>
+      </li>
+    </modExtensions>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>OPR_Traits</defName>
+    <label>Traits</label>
+    <workerClass>OPR.PawnColumnWorker_Traits</workerClass>
+    <width>160</width>
+    <sortable>false</sortable>
+  </PawnColumnDef>
+
+  <!-- 装备：主武器图标 + 穿戴护甲图标 -->
+  <PawnColumnDef>
+    <defName>OPR_Gear</defName>
+    <label>Gear</label>
+    <workerClass>OPR.PawnColumnWorker_Gear</workerClass>
+    <width>170</width>
+    <sortable>false</sortable>
+  </PawnColumnDef>
+
+  <!-- 健康：意识百分比，悬浮提示疼痛/移动/操作等 -->
+  <PawnColumnDef>
+    <defName>OPR_Health</defName>
+    <label>Health</label>
+    <workerClass>OPR.PawnColumnWorker_Health</workerClass>
+    <width>82</width>
+    <sortable>true</sortable>
+  </PawnColumnDef>
+
+</Defs>
