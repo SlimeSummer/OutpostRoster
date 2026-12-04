@@ -57,7 +57,7 @@ namespace OPR
 
         protected override float ExtraTopSpace
         {
-            get { return 84f; }
+            get { return 118f; }
         }
 
         /// <summary>
@@ -118,6 +118,7 @@ namespace OPR
                 return;
             }
 
+            DoGroupBar(rect);
             DoInfoRow(rect);
 
             // 数据源在后台周期重建；版本变化时通知表格重新拉取名单
@@ -328,7 +329,316 @@ namespace OPR
             x += ButtonWidth + ButtonGap;
         }
 
-        // ---------- 第二行：人数 / 过滤状态 / VOE 警告 ----------
+        // ---------- 第二行：分组条 ----------
+
+        private const float ChipH = 30f;
+        private const float ChipGap = 5f;
+        private const float GroupBarY = 38f;
+        private static bool groupBarLogged;
+
+        /// <summary>
+        /// 分组条：全部 / 收藏 / 自定义分组 + 「＋」。
+        /// 左键切换筛选（再点取消）；右侧是「加入所选」与「管理分组」。
+        /// 窗口太窄时多出的分组折进「更多」。
+        /// </summary>
+        private void DoGroupBar(Rect rect)
+        {
+            float y = GroupBarY;
+
+            Rect manageRect = new Rect(rect.width - 92f, y, 92f, ChipH);
+            Rect addRect = new Rect(manageRect.x - 6f - 132f, y, 132f, ChipH);
+            float chipRight = addRect.x - 8f;
+
+            var entries = new List<RosterGroup> { null };
+            entries.AddRange(RosterGroups.All);
+
+            // 诊断日志在折叠计算之后输出（见下方 groupBarLogged 块）
+
+            Text.Font = GameFont.Small;
+            var widths = new List<float>(entries.Count);
+            float total = 0f;
+            foreach (RosterGroup g in entries)
+            {
+                float w = Mathf.Max(56f, Text.CalcSize(ChipLabel(g)).x + 20f);
+                widths.Add(w);
+                total += w + ChipGap;
+            }
+
+            const float moreW = 70f;
+            int visible = entries.Count;
+            if (total > chipRight)
+            {
+                float budget = chipRight - moreW - ChipGap;
+                float acc = 0f;
+                visible = 0;
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    if (acc + widths[i] + ChipGap > budget) break;
+                    acc += widths[i] + ChipGap;
+                    visible++;
+                }
+                if (visible < 1) visible = 1;   // 至少保留「全部」
+            }
+
+            // 诊断：确认分组存储与渲染分支（只打一次）
+            if (!groupBarLogged)
+            {
+                groupBarLogged = true;
+                Log.Message("[OPR] 分组条 存储=" + (RosterGroups.StorageReady ? "OK" : "缺失(会话内兜底)")
+                    + " 条目数=" + entries.Count
+                    + " 收藏组=" + (RosterGroups.Favorite != null ? "有" : "无")
+                    + " 可见=" + visible + " 面板宽=" + Mathf.RoundToInt(rect.width));
+            }
+
+            float x = 0f;
+            for (int i = 0; i < visible; i++)
+            {
+                RosterGroup g = entries[i];
+                Rect chip = new Rect(x, y, widths[i], ChipH);
+                if (DrawChip(chip, ChipLabel(g), IsActiveGroup(g)))
+                {
+                    ToggleGroup(g);
+                }
+                x += widths[i] + ChipGap;
+            }
+
+            if (visible < entries.Count)
+            {
+                Rect moreRect = new Rect(x, y, moreW, ChipH);
+                if (DrawChip(moreRect, "OPR.Group.More".Translate().ToString(), false))
+                {
+                    PushMenu(BuildOverflowMenu(entries, visible));
+                }
+            }
+
+            // ---- 右侧按钮 ----
+            int selected = BatchOps.Selected.Count;
+            bool hasSelection = selected > 0;
+
+            GUI.color = hasSelection ? Color.white : new Color(1f, 1f, 1f, 0.55f);
+            string addLabel = "OPR.Group.Add".Translate().ToString() + " (" + selected + ")";
+            if (Widgets.ButtonText(addRect, addLabel))
+            {
+                if (!hasSelection)
+                {
+                    Messages.Message("OPR.Group.EmptySelection".Translate(), MessageTypeDefOf.RejectInput, false);
+                }
+                else
+                {
+                    PushMenu(BuildAddMenu());
+                }
+            }
+            GUI.color = Color.white;
+
+            if (Widgets.ButtonText(manageRect, "OPR.Group.Manage".Translate()))
+            {
+                PushMenu(BuildManageMenu());
+            }
+
+            Text.Font = GameFont.Small;
+        }
+
+        private static string ChipLabel(RosterGroup group)
+        {
+            if (group == null)
+            {
+                return "OPR.Group.All".Translate().ToString() + " " + RosterGroups.CountMatching(null);
+            }
+            string body = group.favorite ? "★ " + group.Label : group.name;
+            return body + " " + RosterGroups.CountMatching(group);
+        }
+
+        private static bool IsActiveGroup(RosterGroup group)
+        {
+            int id = group == null ? RosterGroups.AllId : group.id;
+            return RosterGroups.ActiveId == id;
+        }
+
+        private static void ToggleGroup(RosterGroup group)
+        {
+            int id = group == null ? RosterGroups.AllId : group.id;
+            RosterGroups.ActiveId = RosterGroups.ActiveId == id ? RosterGroups.AllId : id;
+            MainTabWindow_Roster.Current?.SetDirty();
+        }
+
+        /// <summary>
+        /// 透明 chip：半透明底板 + 1px 描边 + 居中标签（不用原版拟物按钮）。
+        /// 选中项带蓝色底与高亮描边。
+        /// </summary>
+        private static bool DrawChip(Rect r, string label, bool active)
+        {
+            bool over = Mouse.IsOver(r);
+
+            Widgets.DrawBoxSolid(r, active
+                ? new Color(0.36f, 0.56f, 0.78f, 0.55f)
+                : new Color(1f, 1f, 1f, over ? 0.16f : 0.08f));
+
+            Color border = active
+                ? new Color(0.72f, 0.88f, 1f, 0.95f)
+                : new Color(1f, 1f, 1f, over ? 0.40f : 0.22f);
+
+            Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 1f), border);
+            Widgets.DrawBoxSolid(new Rect(r.x, r.yMax - 1f, r.width, 1f), border);
+            Widgets.DrawBoxSolid(new Rect(r.x, r.y, 1f, r.height), border);
+            Widgets.DrawBoxSolid(new Rect(r.xMax - 1f, r.y, 1f, r.height), border);
+
+            GenUI.SetLabelAlign(TextAnchor.MiddleCenter);
+            Color old = GUI.color;
+            GUI.color = active ? Color.white : new Color(0.88f, 0.91f, 0.95f);
+            Widgets.Label(r, label);
+            GUI.color = old;
+            GenUI.ResetLabelAlign();
+
+            return Widgets.ButtonInvisible(r, false);
+        }
+
+        private static void PushMenu(List<FloatMenuOption> options)
+        {
+            if (options == null || options.Count == 0) return;
+            LongEventHandler.ExecuteWhenFinished(delegate
+            {
+                Find.WindowStack.Add(new FloatMenu(options));
+            });
+        }
+
+        private List<FloatMenuOption> BuildOverflowMenu(List<RosterGroup> entries, int start)
+        {
+            var options = new List<FloatMenuOption>();
+            for (int i = start; i < entries.Count; i++)
+            {
+                RosterGroup g = entries[i];
+                options.Add(new FloatMenuOption(ChipLabel(g),
+                    Wrap(delegate { ToggleGroup(g); }),
+                    IsActiveGroup(g) ? OPRTextures.Check : null, Color.white));
+            }
+            options.Add(new FloatMenuOption("OPR.Group.New".Translate().ToString(), Wrap(NewGroupDialog)));
+            return options;
+        }
+
+        private List<FloatMenuOption> BuildAddMenu()
+        {
+            var options = new List<FloatMenuOption>();
+            List<Pawn> selectedPawns = SelectedPawns();
+            if (selectedPawns.Count == 0)
+            {
+                options.Add(new FloatMenuOption("OPR.Group.EmptySelection".Translate().ToString(), null));
+                return options;
+            }
+
+            // 收藏排在最前
+            List<RosterGroup> groups = RosterGroups.All
+                .OrderBy(g => g.favorite ? 0 : 1)
+                .ToList();
+
+            foreach (RosterGroup group in groups)
+            {
+                RosterGroup captured = group;
+                bool allIn = selectedPawns.All(p => captured.Contains(p));
+                string label = (captured.favorite ? "★ " : "")
+                    + captured.Label + "  (" + RosterGroups.CountMatching(captured) + ")";
+
+                options.Add(new FloatMenuOption(label,
+                    Wrap(delegate { ApplyMembership(captured, selectedPawns, !allIn); }),
+                    allIn ? OPRTextures.Check : null, Color.white));
+            }
+
+            options.Add(new FloatMenuOption("OPR.Group.NewAndAdd".Translate().ToString(), Wrap(delegate
+            {
+                List<Pawn> captured = selectedPawns;
+                Find.WindowStack.Add(new Dialog_InputName("OPR.Group.NewTitle".Translate(),
+                    delegate (string name)
+                    {
+                        RosterGroup created = RosterGroups.Create(name);
+                        if (created != null) ApplyMembership(created, captured, true);
+                    }));
+            })));
+
+            return options;
+        }
+
+        private List<FloatMenuOption> BuildManageMenu()
+        {
+            var options = new List<FloatMenuOption>
+            {
+                new FloatMenuOption("OPR.Group.New".Translate().ToString(), Wrap(NewGroupDialog))
+            };
+
+            List<RosterGroup> custom = RosterGroups.All.Where(g => !g.favorite).ToList();
+            if (custom.Count == 0)
+            {
+                options.Add(new FloatMenuOption("OPR.Group.None".Translate().ToString(), null));
+            }
+
+            foreach (RosterGroup group in custom)
+            {
+                RosterGroup captured = group;
+
+                options.Add(new FloatMenuOption("OPR.Group.Rename".Translate(captured.name), Wrap(delegate
+                {
+                    Find.WindowStack.Add(new Dialog_InputName("OPR.Group.RenameTitle".Translate(),
+                        delegate (string name)
+                        {
+                            RosterGroups.Rename(captured, name);
+                            SetDirty();
+                        }));
+                })));
+
+                options.Add(new FloatMenuOption("OPR.Group.Delete".Translate(captured.name), Wrap(delegate
+                {
+                    Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                        "OPR.Group.DeleteConfirm".Translate(captured.name),
+                        delegate
+                        {
+                            RosterGroups.Delete(captured);
+                            SetDirty();
+                        }));
+                })));
+            }
+
+            RosterGroup favorite = RosterGroups.Favorite;
+            if (favorite != null && favorite.members.Count > 0)
+            {
+                options.Add(new FloatMenuOption("OPR.Group.ClearFavorites".Translate().ToString(), Wrap(delegate
+                {
+                    favorite.members.Clear();
+                    Messages.Message("OPR.Group.ClearedFavorites".Translate(favorite.Label),
+                        MessageTypeDefOf.NeutralEvent, false);
+                    SetDirty();
+                })));
+            }
+
+            return options;
+        }
+
+        private void NewGroupDialog()
+        {
+            Find.WindowStack.Add(new Dialog_InputName("OPR.Group.NewTitle".Translate(),
+                delegate (string name)
+                {
+                    RosterGroups.Create(name);
+                    SetDirty();
+                }));
+        }
+
+        private void ApplyMembership(RosterGroup group, List<Pawn> pawns, bool add)
+        {
+            int changed = RosterGroups.SetMembership(group, pawns, add);
+            Messages.Message((add ? "OPR.Group.Added" : "OPR.Group.Removed").Translate(group.Label, changed),
+                MessageTypeDefOf.TaskCompletion, false);
+            SetDirty();
+        }
+
+        private static List<Pawn> SelectedPawns()
+        {
+            var list = new List<Pawn>();
+            foreach (Pawn pawn in RosterPawns.All)
+            {
+                if (BatchOps.Selected.Contains(pawn.thingIDNumber)) list.Add(pawn);
+            }
+            return list;
+        }
+
+        // ---------- 第三行：人数 / 过滤状态 / VOE 警告 ----------
 
         private void DoInfoRow(Rect rect)
         {
@@ -340,6 +650,13 @@ namespace OPR
 
             string text = "OPR.Count".Translate() + ": " + shown;
 
+            RosterGroup active = RosterGroups.Active;
+            if (active != null)
+            {
+                text += "   [" + "OPR.Group.Tag".Translate() + " " + active.Label
+                    + " · " + RosterGroups.CountMatching(active) + "]";
+            }
+
             if (RosterFilter.OnlyOutposts)
             {
                 text += "   [" + "OPR.Filter.AllOutposts".Translate() + "]";
@@ -349,12 +666,12 @@ namespace OPR
                 text += "   [" + "OPR.Filter.Title".Translate() + " " + string.Join(", ", RosterFilter.Selected.ToArray()) + "]";
             }
 
-            Rect countRect = new Rect(4f, 44f, 560f, 28f);
+            Rect countRect = new Rect(4f, 76f, 700f, 26f);
             Widgets.Label(countRect, text);
 
             if (!VOEBridge.IsAvailable)
             {
-                Rect warnRect = new Rect(rect.width - 480f, 44f, 350f, 28f);
+                Rect warnRect = new Rect(rect.width - 480f, 76f, 470f, 26f);
                 GUI.color = new Color(1f, 0.85f, 0.4f);
                 Widgets.Label(warnRect, "OPR.VOE.Missing".Translate());
                 GUI.color = Color.white;
@@ -540,23 +857,25 @@ namespace OPR
                 },
                 RosterFilter.OnlyOutposts);
 
-            var locations = new HashSet<string>();
-            foreach (Pawn pawn in RosterPawns.All)
+            // 只列据点名（不带人数/燃料）。
+            // 殖民地与世界旅行中的人员不在任何据点里，只能通过「全部」看到。
+            var names = new HashSet<string>();
+            foreach (WorldObject outpost in VOEBridge.AllOutposts().OrderBy(VOEBridge.OutpostName))
             {
-                locations.Add(RosterPawns.LocationLabel(pawn));
+                string outpostName = VOEBridge.OutpostName(outpost);
+                if (!outpostName.NullOrEmpty()) names.Add(outpostName);
             }
 
-            foreach (string location in locations.OrderBy(l => l))
+            foreach (string name in names.OrderBy(n => n))
             {
-                string locCaptured = location;
-                bool on = RosterFilter.Selected.Contains(locCaptured);
-                AddOption(options, locCaptured,
+                string captured = name;
+                AddOption(options, name,
                     delegate
                     {
-                        RosterFilter.Toggle(locCaptured);
+                        RosterFilter.Toggle(captured);
                         SetDirty();
                     },
-                    on);
+                    RosterFilter.Selected.Contains(captured));
             }
 
             return options;

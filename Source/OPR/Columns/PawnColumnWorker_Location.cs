@@ -32,7 +32,15 @@ namespace OPR
 
             if (target != null)
             {
-                TooltipHandler.TipRegion(rect, label + "\n" + "OPR.Location.ClickToJump".Translate());
+                // 据点：名称后直接跟库存燃料，例如「伊特特（燃料：100）」
+                string tip = label;
+                if (VOEBridge.IsOutpost(target))
+                {
+                    tip += "（" + "OPR.Location.FuelShort".Translate(BatchOps.FuelStockOf(target)) + "）";
+                }
+                tip += "\n" + "OPR.Location.ClickToJump".Translate();
+
+                TooltipHandler.TipRegion(rect, tip);
                 if (Widgets.ButtonInvisible(rect))
                 {
                     JumpTo(target);

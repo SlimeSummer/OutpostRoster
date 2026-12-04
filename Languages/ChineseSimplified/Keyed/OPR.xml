@@ -197,4 +197,29 @@
   <OPR.Armory.Err.SidearmMod>未检测到 Simple Sidearms，无法指定副武器</OPR.Armory.Err.SidearmMod>
   <OPR.Armory.Err.SidearmWrite>武器已放入背包，但未能写入副武器偏好（模组版本不兼容）</OPR.Armory.Err.SidearmWrite>
 
+  <!-- 名册分组 -->
+  <OPR.Group.All>全部</OPR.Group.All>
+  <OPR.Group.Favorites>收藏</OPR.Group.Favorites>
+  <OPR.Group.Add>加入所选</OPR.Group.Add>
+  <OPR.Group.AddTip>先勾选人员，再把所选加入分组（可分别加入多个分组）</OPR.Group.AddTip>
+  <OPR.Group.Manage>管理分组</OPR.Group.Manage>
+  <OPR.Group.New>新建分组…</OPR.Group.New>
+  <OPR.Group.NewTitle>分组名称</OPR.Group.NewTitle>
+  <OPR.Group.NewAndAdd>新建分组并加入…</OPR.Group.NewAndAdd>
+  <OPR.Group.Rename>重命名「{0}」</OPR.Group.Rename>
+  <OPR.Group.RenameTitle>重命名分组</OPR.Group.RenameTitle>
+  <OPR.Group.Delete>删除「{0}」</OPR.Group.Delete>
+  <OPR.Group.DeleteConfirm>确定删除分组「{0}」？组内人员不会被移出名册，只是失去该分组标记。</OPR.Group.DeleteConfirm>
+  <OPR.Group.None>还没有自定义分组，点「新建分组…」创建。</OPR.Group.None>
+  <OPR.Group.More>更多</OPR.Group.More>
+  <OPR.Group.Added>已加入「{0}」：{1} 人</OPR.Group.Added>
+  <OPR.Group.Removed>已从「{0}」移出：{1} 人</OPR.Group.Removed>
+  <OPR.Group.EmptySelection>请先在名册左侧勾选人员</OPR.Group.EmptySelection>
+  <OPR.Group.Tag>分组</OPR.Group.Tag>
+  <OPR.Group.Tooltip>所属分组：{0}</OPR.Group.Tooltip>
+  <OPR.Group.ClearFavorites>清空收藏</OPR.Group.ClearFavorites>
+  <OPR.Group.ClearedFavorites>已清空「{0}」</OPR.Group.ClearedFavorites>
+  <OPR.Group.DefaultName>分组</OPR.Group.DefaultName>
+  <OPR.Location.FuelShort>燃料：{0}</OPR.Location.FuelShort>
+
 </LanguageData>

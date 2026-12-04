@@ -197,4 +197,29 @@
   <OPR.Armory.Err.SidearmMod>Simple Sidearms is not installed; cannot set a sidearm.</OPR.Armory.Err.SidearmMod>
   <OPR.Armory.Err.SidearmWrite>The weapon was placed in the inventory, but the sidearm memory could not be written (incompatible mod version).</OPR.Armory.Err.SidearmWrite>
 
+  <!-- Roster groups -->
+  <OPR.Group.All>All</OPR.Group.All>
+  <OPR.Group.Favorites>Favorites</OPR.Group.Favorites>
+  <OPR.Group.Add>Add selected</OPR.Group.Add>
+  <OPR.Group.AddTip>Check pawns first, then add the selection to a group.</OPR.Group.AddTip>
+  <OPR.Group.Manage>Manage groups</OPR.Group.Manage>
+  <OPR.Group.New>New group...</OPR.Group.New>
+  <OPR.Group.NewTitle>Group name</OPR.Group.NewTitle>
+  <OPR.Group.NewAndAdd>New group and add...</OPR.Group.NewAndAdd>
+  <OPR.Group.Rename>Rename "{0}"</OPR.Group.Rename>
+  <OPR.Group.RenameTitle>Rename group</OPR.Group.RenameTitle>
+  <OPR.Group.Delete>Delete "{0}"</OPR.Group.Delete>
+  <OPR.Group.DeleteConfirm>Delete group "{0}"? Members stay in the roster; they only lose this tag.</OPR.Group.DeleteConfirm>
+  <OPR.Group.None>No custom groups yet. Use "New group...".</OPR.Group.None>
+  <OPR.Group.More>More</OPR.Group.More>
+  <OPR.Group.Added>Added {1} pawn(s) to "{0}"</OPR.Group.Added>
+  <OPR.Group.Removed>Removed {1} pawn(s) from "{0}"</OPR.Group.Removed>
+  <OPR.Group.EmptySelection>Select pawns in the roster first.</OPR.Group.EmptySelection>
+  <OPR.Group.Tag>Group</OPR.Group.Tag>
+  <OPR.Group.Tooltip>Groups: {0}</OPR.Group.Tooltip>
+  <OPR.Group.ClearFavorites>Clear favorites</OPR.Group.ClearFavorites>
+  <OPR.Group.ClearedFavorites>Cleared "{0}"</OPR.Group.ClearedFavorites>
+  <OPR.Group.DefaultName>Group</OPR.Group.DefaultName>
+  <OPR.Location.FuelShort>Fuel: {0}</OPR.Location.FuelShort>
+
 </LanguageData>
